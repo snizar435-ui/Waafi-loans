@@ -49,3 +49,43 @@ inquiryForm.addEventListener("submit", async function (event) {
     result.textContent = error.message || "Unable to send inquiry.";
   }
 });
+// --- ADMIN ---
+const loadBtn = document.getElementById("loadInquiries");
+const adminList = document.getElementById("adminList");
+
+if (loadBtn) {
+  loadBtn.addEventListener("click", loadInquiries);
+}
+
+async function loadInquiries() {
+  const res = await fetch("/api/admin/inquiries");
+  const list = await res.json();
+  adminList.innerHTML = "";
+
+  if (list.length === 0) {
+    adminList.innerHTML = "<p>No inquiries yet.</p>";
+    return;
+  }
+
+  list.forEach(item => {
+    const div = document.createElement("div");
+    div.style.border = "1px solid #ccc";
+    div.style.padding = "12px";
+    div.style.marginTop = "12px";
+    div.style.borderRadius = "8px";
+    div.innerHTML =
+      "<b>#" + item.id + " - " + item.name + "</b><br>" +
+      "Phone: " + item.phone + "<br>" +
+      "Amount: KES " + item.amount + "<br>" +
+      "Message: " + item.message + "<br>" +
+      "<b>Status: " + item.status + "</b><br><br>" +
+      "<button onclick=\"decide(" + item.id + ",'approve')\" style='background:green'>Approve</button> " +
+      "<button onclick=\"decide(" + item.id + ",'decline')\" style='background:red'>Decline</button>";
+    adminList.appendChild(div);
+  });
+}
+
+async function decide(id, action) {
+  await fetch("/api/admin/inquiries/" + id + "/" + action, { method: "POST" });
+  loadInquiries();
+}
