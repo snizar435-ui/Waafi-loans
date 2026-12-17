@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Loan Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MY LOAN SERVICES</h1>
+    <p>Independent Loan Inquiry Service</p>
+  </header>
+
+  <main>
+    <section class="calculator">
+      <h2>Loan Calculator</h2>
+      <label>Loan Amount (KES)</label>
+      <input type="number" id="amount" min="1">
+
+      <label>Interest Rate (%)</label>
+      <input type="number" id="interest" min="0">
+
+      <label>Repayment Period (months)</label>
+      <input type="number" id="period" min="1">
+
+      <button id="calculate">Calculate Loan</button>
+      <p id="result"></p>
+    </section>
+
+    <section class="calculator">
+      <h2>General Loan Inquiry</h2>
+      <form id="inquiryForm">
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone" required>
+
+        <label>Inquiry Amount (KES)</label>
+        <input type="number" name="amount" min="1" required>
+
+        <label>Your Inquiry</label>
+        <textarea name="message" required></textarea>
+
+        <label>
+          <input type="checkbox" name="consent" value="yes" required>
+          I agree to have my inquiry sent to the website operator through Telegram.
+        </label>
+
+        <button type="submit">Submit Inquiry</button>
+      </form>
+      <p id="inquiryResult"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+    </html>
