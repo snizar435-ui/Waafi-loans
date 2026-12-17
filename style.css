@@ -1,0 +1,82 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f2f5f9;
+  color: #222;
+}
+
+header {
+  background: #173b65;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+  border-radius: 10px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+main {
+  max-width: 650px;
+  margin: 25px auto;
+}
+
+.calculator {
+  background: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+h2 {
+  color: #173b65;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+input[type="checkbox"] {
+  width: auto;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #173b65;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #24588f;
+}
+
+#result,
+#inquiryResult {
+  font-weight: bold;
+  margin-top: 15px;
+  }
