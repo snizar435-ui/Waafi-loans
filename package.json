@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Independent loan inquiry website",
   "main": "server.js",
+  "license": "MIT",
   "scripts": {
     "start": "node server.js"
   },
